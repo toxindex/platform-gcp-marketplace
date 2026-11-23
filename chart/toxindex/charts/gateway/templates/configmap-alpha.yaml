@@ -7,6 +7,8 @@ metadata:
   labels:
     {{- include "gateway.labels" (dict "name" "gateway" "component" "auth-proxy" "release" $.Release.Name) | nindent 4 }}
 data:
+  error.html: |
+    {{- .Files.Get "files/error.html" | nindent 4 }}
   alpha.yaml: |
     server:
       bindAddress: "0.0.0.0:4180"
@@ -26,6 +28,10 @@ data:
         {{- with .Values.oidc.scope }}
         scope: {{ . | quote }}
         {{- end }}
+        loginURLParameters:
+          - name: prompt
+            allow:
+              - value: select_account
         oidcConfig:
           issuerURL: {{ required "gateway: oidc.issuerUrl is required when oidc.enabled" .Values.oidc.issuerUrl | quote }}
           skipDiscovery: false

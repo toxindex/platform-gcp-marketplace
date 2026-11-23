@@ -12,6 +12,7 @@ clickhouse:
       memory: 6Gi
   storage:
     size: 20Gi
+    class:
 
 query:
   enabled: true
@@ -41,6 +42,7 @@ fts:
       memory: 2Gi
   storage:
     size: 20Gi
+    class:
   readers:
     replicas: 2
     resources:
@@ -54,6 +56,7 @@ loader:
   enabled: true
   excludeBricks: []
   storageHeadroom: 1.25
+  maxTables:
 
 
 ssdStorage:

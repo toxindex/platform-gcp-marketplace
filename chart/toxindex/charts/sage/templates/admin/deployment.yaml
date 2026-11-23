@@ -1,0 +1,93 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sage-admin
+  namespace: {{ .Values.global.namespace | default .Release.Namespace }}
+  labels:
+    {{- include "sage.labels" (dict "name" "sage-admin" "component" "admin" "release" $.Release.Name) | nindent 4 }}
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  minReadySeconds: 10
+  selector:
+    matchLabels:
+      {{- include "sage.selectorLabels" (dict "name" "sage-admin") | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "sage.labels" (dict "name" "sage-admin" "component" "admin" "release" $.Release.Name) | nindent 8 }}
+    spec:
+      serviceAccountName: sage-admin
+      terminationGracePeriodSeconds: 45
+      securityContext:
+        {{- include "toxindex.podSecurityContext" (dict "uid" 65532 "gid" 65532) | nindent 8 }}
+      {{- include "toxindex.platformImagePullSecrets" $ | nindent 6 }}
+      initContainers:
+        {{- include "sage.waitForPostgres" (dict "root" $) | nindent 8 }}
+      containers:
+        - name: sage-admin
+          image: {{ include "toxindex.image" (dict "root" $ "name" "sage-admin") | quote }}
+          securityContext:
+            {{- include "toxindex.containerSecurityContext" (dict) | nindent 12 }}
+          env:
+            {{- include "toxindex.otelEnv" (dict "root" $ "name" "sage-admin") | nindent 12 }}
+            {{- include "toxindex.operatorEnv" (dict "root" $) | nindent 12 }}
+            - name: GOMEMLIMIT
+              valueFrom:
+                resourceFieldRef:
+                  containerName: sage-admin
+                  resource: limits.memory
+            - name: PORT
+              value: "8080"
+            - name: ADMIN_PORT
+              value: "8081"
+            - name: FLOW_METERING_URL
+              value: {{ include "toxindex.upstream.flowMetering" . | quote }}
+            {{- if .Values.global.sysrev.enabled }}
+            - name: SYSREV_API_URL
+              value: {{ include "toxindex.upstream.sysrevApi" . | quote }}
+            - name: SYSREV_METERING_URL
+              value: {{ include "toxindex.upstream.sysrevMetering" . | quote }}
+            {{- end }}
+            - name: AUTH
+              value: {{ .Values.global.auth | quote }}
+            - name: TRUSTED_WORKLOADS
+              value: {{ .Values.global.trustedWorkloads | toJson | quote }}
+            - name: PROXY_AUTH_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: {{ $.Values.global.proxyAuthSecret }}
+                  key: proxy-auth
+            {{- include "sage.dbEnv" (dict "root" $) | nindent 12 }}
+            {{- include "toxindex.entitlementsEnv" (dict "root" $) | nindent 12 }}
+          volumeMounts:
+            {{- include "toxindex.entitlementsVolumeMount" (dict "root" $) | nindent 12 }}
+          ports:
+            - containerPort: 8080
+            - name: admin
+              containerPort: 8081
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 2
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 15
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: {{ .Values.admin.resources.requests.cpu | quote }}
+              memory: {{ .Values.admin.resources.requests.memory | quote }}
+            limits:
+              memory: {{ .Values.admin.resources.limits.memory | quote }}
+      volumes:
+        {{- include "toxindex.entitlementsVolume" (dict "root" $) | nindent 8 }}

@@ -13,6 +13,17 @@ oidc:
   csrfExpire: 15m
   claims:
     user: email
+    email:
+    group:
+    groupName:
+    groupPersonal:
+    groupRole:
+    userName:
+  issuerUrl:
+  clientId:
+  redirectUrl:
+  scope:
+  cookieRefresh:
 
 resources:
   requests:
@@ -21,6 +32,11 @@ resources:
 
 ingress:
   enabled: false
+  host:
+  className:
+  annotations:
+  tls:
+  tlsSecret:
 
 frontendConfig:
   sslPolicy: ""

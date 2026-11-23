@@ -37,6 +37,7 @@ spec:
           securityContext:
             {{- include "toxindex.containerSecurityContext" (dict) | nindent 12 }}
           env:
+            {{- include "toxindex.otelEnv" (dict "root" $ "name" "kiln-loader") | nindent 12 }}
             - name: CLICKHOUSE_URL
               value: {{ include "toxindex.upstream.kilnClickhouse" . | quote }}
             - name: CLICKHOUSE_DATA

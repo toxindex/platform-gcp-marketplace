@@ -13,28 +13,30 @@ global:
     grantsSecret: tidx-grants
     entitlementsSecret: tidx-entitlements
     grantsPublicKey: "THZczzJm4ZzEhTyYfPPLG7DKdofI+1i+8YYxI4ipQ+Y="
+    key:
+    installSecret:
   images:
     license-agent:
-      tag: "0.8.3"
-      digest: sha256:ef348c95bb7211e57808dff93731f285c031b8a57f012c10d9f86b5a8e905768
+      tag: "0.8.4"
+      digest: sha256:ab8b0d0c9ab2c4ca534fbaa7786a04d60117c78c150ffaa4423e21711618afb5
     toxjobs-manager:
-      tag: "0.8.3"
-      digest: sha256:3d78d67382beba7d4bcb28556fd9e95080a2d4f5663da876fb51a97200316204
+      tag: "0.8.4"
+      digest: sha256:7575462026a7970d8c264b77a1d2dddf32ed225ed66ad9c4b23303e0a93147a2
     kiln-resolver:
-      tag: "0.8.3"
-      digest: sha256:eb73e1169d61c8c6a56b363e08c98e9802440e37d144b9428c2a57965478d96a
+      tag: "0.8.4"
+      digest: sha256:1055c74a7c96cd763392587c6a3e17b83ffd886021bf4d89192f5ffa22ca2213
     kiln-query:
-      tag: "0.8.3"
-      digest: sha256:aced85f839fd7bc0fa1cb366344593bb3eaf3eb956f68fc53c9bea7cd06aca54
+      tag: "0.8.4"
+      digest: sha256:0706bbb658116c773451744d89be171b82b006b785523ec044eaa7f52e7be4ba
     kiln-loader:
-      tag: "0.8.3"
-      digest: sha256:fe11cd9c0ad00753d9d1c10522fef6ac7dc9b4547d17f218e7c5248da3afe94c
+      tag: "0.8.4"
+      digest: sha256:89c75375a4d62634664d2e19d951f978e953c7fa407762f78cc1d3a68f4b7c7e
     kiln-fts:
-      tag: "0.8.3"
-      digest: sha256:f6995a53346fd0c6f661e5cbbe93744ce172c24956f37c8336734126614fd0d5
+      tag: "0.8.4"
+      digest: sha256:e6d2170f72b9bf758df15aaca6b0bf903bf25b6a0f6396f806cf540933793f9d
     kiln-sparql:
-      tag: "0.8.3"
-      digest: sha256:e81d1022a7473ec08d3d3fdb9fcc7601951a238a4effa2a82d9d8da5297c96a6
+      tag: "0.8.4"
+      digest: sha256:02b55d1b4fdcf4cecea2339a4ed65ea8be426484119e8761734b693481d40a27
     toxjobs-rdkit:
       tag: "1790825497-3b1cb01"
       digest: sha256:9efb7c634a891c7069d1899f21b420ef66cdb814e643507c6560497a309506be
@@ -117,43 +119,43 @@ global:
       tag: "1786067822-9646167"
       digest: sha256:82d094262f7e8e4251c19156689b76208fab83eae0a43d3f618007d7bfd8d60e
     flow-engine:
-      tag: "0.8.3"
-      digest: sha256:f91cab527eccfc1361891fc501a37eadc709ba1d1e6c481da90c7bbbb70f3f4c
+      tag: "0.8.4"
+      digest: sha256:0d5a62f18ea8c0b42b9a74e4f45aff5c4fa4f09174ee5056fd7f950d090a0d0e
     flow-worker:
-      tag: "0.8.3"
-      digest: sha256:c78b8501a9eca27245b22dd13c4809fe4d89eb2239e9a4437b9903524dec4a02
+      tag: "0.8.4"
+      digest: sha256:94f66231dec8cea554cd3b4e1005a1e85847c5f9884161c7553c0e415c5a3115
     sage-agent:
-      tag: "0.8.3"
-      digest: sha256:d85d8ebe2c2d9314e3d639c56157623e5f90b0b420159b7ab07f98f0c2187a35
+      tag: "0.8.4"
+      digest: sha256:f9ebcc7a79705782b8ad815fd4afad3130fe50baca457b47b720dad094347f8f
     sage-control-plane:
-      tag: "0.8.3"
-      digest: sha256:79c36338c8d5901a80d9d25f64407ba681fa52b37c9918d86c68b2b8670e1706
+      tag: "0.8.4"
+      digest: sha256:4f626ac818dfe620ea4e3bef8897b981d9cc0c49c0334e355fdc64dd53cfe21d
     sage-db:
-      tag: "0.8.3"
-      digest: sha256:79e8e38206b069c02eaa735f71caf676a3c9ea456baa608b7f5883b0c8b2431d
+      tag: "0.8.4"
+      digest: sha256:09d2f6e6c55ee6fae71ade1c08bfb029ffcd165150ac38c1bd4c5121d080c19b
     git-engine:
-      tag: "0.8.3"
-      digest: sha256:d84b0cb7e3d1fbf7824d2509bc5306f58d3286792d43d285625c2fa62d77cea2
+      tag: "0.8.4"
+      digest: sha256:e849679ebfa22d542e6b24e2dfa4538795440ada98c637b2ccb8d3bc44ec7ba7
     git-db:
-      tag: "0.8.3"
-      digest: sha256:0eb9f8ea6f9c12c0e0f27591122fa5113073fefb61f8c25ca939afd7177d6a78
+      tag: "0.8.4"
+      digest: sha256:321361d3460779f452631d4b812f36e7f67dd97bf460c01aa8a3b90e147dd278
     flow-db:
-      tag: "0.8.3"
-      digest: sha256:30c6a42cc90d5b33a08c078b7aa4669e2e2c0795dea252754b544249b0cc63c8
+      tag: "0.8.4"
+      digest: sha256:30b957be590a6dfe4c71f3e90e348c90ecbff9d892146dc6ba32065cb80524ab
     sysrev-api:
-      tag: "0.8.3"
-      digest: sha256:9f239aee1472106feea49a6e6f9e5b4b5de445710fdd3b068a1561b57d96292d
+      tag: "0.8.4"
+      digest: sha256:812b3b0ad2286677e51378277d838d213d74d6d36b6dded6d007204c84097ea4
     sysrev-db:
-      tag: "0.8.3"
-      digest: sha256:fbe92aae928bc025af013f0b3c6953882816aeb868c6d3ff6a027162c10b9cc1
+      tag: "0.8.4"
+      digest: sha256:ed78d7558bafbe72471fc50df79eb3cce7eb13b2d6dc0f3f87f1b5a892a6a7f1
     temporal-server:
-      tag: "0.8.3"
+      tag: "0.8.4"
       digest: sha256:aa38a85b85c24bd98a14db4f659e946d5528d1f1a2e21cff6932496777752e7f
     temporal-admin-tools:
-      tag: "0.8.3"
+      tag: "0.8.4"
       digest: sha256:efb4362bd30ee940b3c46e9f6c44139d160ecb26456f406adae66cd738f0bdf1
     clickhouse:
-      tag: "0.8.3"
+      tag: "0.8.4"
       digest: sha256:e43cced25387f96117ab3d3be5d1c3e3e9f07d70ea5f90ba0d9df3a70ecd6cff
     toxjobs-ablang2:
       tag: 1790698150-ddae507
@@ -228,18 +230,22 @@ global:
       tag: 1790183307-df8dc527
       digest: sha256:8d0375584cbfaa117942ea6f303e612500139e3f01cdc40b3bce970f876ebb5a
     postgres:
-      tag: 0.8.3
-      digest: sha256:14f310c2a4d97b78bfc4f31b0854d1b80769fc158b47c931f19624a318673135
+      tag: 0.8.4
+      digest: sha256:241d0c86416e1395543136d2994d1b88baf41b276241c8a1d354844496bfe29e
+    sage-admin:
+      tag: 0.8.4
+      digest: sha256:7209250ef7f706e2253d268dc4c53ccd0cb750b316fdb3e1539c5eb8bc6fd7e5
   datasets:
     kiln:
       bucket: tidx-shared-kiln-dist-gcs
-      version: "2026-11-15"
+      version: "2026-11-23"
   observability:
     endpoint: http://otel-collector:4317
   auth: single-user
   groupAdminRoles: []
   trustedWorkloads: []
   proxyAuthSecret: gateway-proxy-auth
+  providedSecrets: []
   storage:
     host: https://storage.googleapis.com
   sysrev:
@@ -250,6 +256,9 @@ global:
       - key: nvidia.com/gpu
         operator: Exists
         effect: NoSchedule
+    runtimeClassName:
+  namespace:
+  domain:
 kiln:
   enabled: true
 toxjobs:
@@ -310,6 +319,7 @@ observability:
     retentionPeriod: 30d
     storage:
       size: 10Gi
+      class:
     resources:
       requests:
         cpu: 100m
@@ -320,3 +330,7 @@ observability:
   licensedPartOfRegex: "toxjobs|flow"
   loaderPartOfRegex: "kiln"
   excludeNamespaceRegex: "kube-.*|gke-managed-.*|gmp-.*"
+  clusterName:
+  location:
+  credentialsSecret:
+  serviceAccount:

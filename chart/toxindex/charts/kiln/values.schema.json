@@ -1,0 +1,110 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "clickhouse": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {},
+        "loaderPasswordSecret": {},
+        "resources": {
+          "type": "object"
+        },
+        "storage": {
+          "additionalProperties": false,
+          "properties": {
+            "class": {},
+            "size": {}
+          },
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "enabled": {},
+    "fts": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {},
+        "intervalSeconds": {},
+        "readers": {
+          "additionalProperties": false,
+          "properties": {
+            "replicas": {},
+            "resources": {
+              "type": "object"
+            }
+          },
+          "type": "object"
+        },
+        "resources": {
+          "type": "object"
+        },
+        "storage": {
+          "additionalProperties": false,
+          "properties": {
+            "class": {},
+            "size": {}
+          },
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "global": {
+      "type": "object"
+    },
+    "loader": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {},
+        "excludeBricks": {},
+        "maxTables": {},
+        "storageHeadroom": {}
+      },
+      "type": "object"
+    },
+    "networkPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {}
+      },
+      "type": "object"
+    },
+    "query": {
+      "additionalProperties": false,
+      "properties": {
+        "credentialsSecret": {},
+        "enabled": {}
+      },
+      "type": "object"
+    },
+    "resolver": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {}
+      },
+      "type": "object"
+    },
+    "sparql": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {},
+        "javaOptions": {},
+        "resources": {
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "ssdStorage": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {},
+        "provisioner": {}
+      },
+      "type": "object"
+    }
+  },
+  "type": "object"
+}

@@ -12,6 +12,7 @@ postgres:
       memory: 128Mi
   storage:
     size: 10Gi
+    class:
 
 agent:
   enabled: true
@@ -24,22 +25,33 @@ agent:
   vertex:
     project:
     region: global
+    credentialsSecret:
 
 fileStore:
   serviceAccount:
     gcpServiceAccount:
   storage:
     size: 20Gi
+    class:
+  bucket:
 
 controlPlane:
   enabled: true
   agentUrl: http://sage-agent:8080
   issueReportsUrl: ""
   entities: true
-  adminFrom: []
   resources:
     requests:
       cpu: 50m
       memory: 64Mi
     limits:
-      memory: 128Mi
+      memory: 256Mi
+
+admin:
+  from: []
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      memory: 256Mi

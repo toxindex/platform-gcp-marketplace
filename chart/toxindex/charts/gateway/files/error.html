@@ -1,0 +1,65 @@
+{{define "error.html"}}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{{ if .Redirect }}Sign-in to ToxIndex didn't finish{{ else }}ToxIndex didn't respond{{ end }}</title>
+<style>
+  :root { color-scheme: light dark; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: Canvas; color: CanvasText; }
+  main { max-width: 28rem; padding: 2rem; }
+  h1 { font-size: 1.25rem; font-weight: 600; margin: 0 0 .5rem; }
+  p { margin: 0 0 1.5rem; opacity: .8; line-height: 1.5; }
+  a.button { display: inline-block; padding: .625rem 1rem; border-radius: .375rem; background: #1f6feb; color: #fff; text-decoration: none; font-weight: 500; }
+  small { display: block; margin-top: 2rem; opacity: .6; font-size: .75rem; }
+</style>
+</head>
+<body>
+<main>
+  {{ if .Redirect }}
+  <h1>Sign-in to ToxIndex didn't finish</h1>
+  <p>ToxIndex couldn't finish signing you in from this page. Sign in again to continue.</p>
+  <a id="restart" class="button" href="{{.ProxyPrefix}}/start?rd={{.Redirect}}">Sign in again</a>
+  {{ else }}
+  <h1>ToxIndex didn't respond</h1>
+  <p>The request didn't reach ToxIndex. Reload the page to try again.</p>
+  <a class="button" href="">Reload</a>
+  {{ end }}
+  {{ if .RequestID }}<small>Request ID {{.RequestID}}</small>{{ end }}
+</main>
+<script>
+  (function () {
+    var restart = document.getElementById("restart");
+    if (restart === null) return;
+    var prefix = {{.ProxyPrefix}};
+    var status = {{.StatusCode}};
+    var params = new URLSearchParams(location.search);
+    var state = params.get("state");
+    if (location.pathname !== prefix + "/callback" || state === null) return;
+    var sep = state.indexOf(":");
+    var rd = "/";
+    try {
+      if (sep >= 0) rd = decodeURIComponent(state.slice(sep + 1).replace(/\+/g, " "));
+    } catch (e) {
+      rd = "/";
+    }
+    if (rd.charAt(0) !== "/" || rd.charAt(1) === "/" || rd.charAt(1) === "\\") rd = "/";
+    var start = prefix + "/start?rd=" + encodeURIComponent(rd);
+    restart.href = start;
+    if (status !== 403) return;
+    var key = "gateway.callbackRestartAt";
+    try {
+      var last = Number(sessionStorage.getItem(key));
+      if (Date.now() - last < 10000) return;
+      sessionStorage.setItem(key, String(Date.now()));
+    } catch (e) {
+      return;
+    }
+    location.replace(start);
+  })();
+</script>
+</body>
+</html>
+{{end}}

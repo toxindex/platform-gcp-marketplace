@@ -39,6 +39,7 @@
         "admin.access",
         "group.list",
         "group.plan.set",
+        "group.routine_staff_access.end",
         "people.list",
         "usage.read",
         "billing.read",

@@ -105,7 +105,7 @@ imagePullSecrets:
 
 {{- define "toxindex.license.enabled" -}}
 {{- $e := .root.Values.global.license | default dict -}}
-{{- if or $e.key $e.remoteSecret -}}true{{- end -}}
+{{- if or $e.key (include "toxindex.provided" (dict "root" .root "name" (include "toxindex.license.secret" (dict "root" .root)))) -}}true{{- end -}}
 {{- end -}}
 
 {{- define "toxindex.blobStoreEnv" -}}
@@ -185,14 +185,8 @@ imagePullSecrets:
   value: {{ .root.Values.global.namespace | default .root.Release.Namespace | quote }}
 {{- end -}}
 
-{{- define "toxindex.proxyAuthSecretName" -}}
-{{- $g := .Values.global -}}
-{{- if $g.proxyAuthRemoteSecret -}}
-{{- $version := required "global.proxyAuthRemoteVersion is required with global.proxyAuthRemoteSecret, so a rotation rolls every pod that reads it" $g.proxyAuthRemoteVersion -}}
-{{- printf "%s-%s" $g.proxyAuthSecret (printf "%s@%v" $g.proxyAuthRemoteSecret $version | sha256sum | trunc 8) -}}
-{{- else -}}
-{{- $g.proxyAuthSecret -}}
-{{- end -}}
+{{- define "toxindex.provided" -}}
+{{- if has .name .root.Values.global.providedSecrets -}}true{{- end -}}
 {{- end -}}
 
 {{- define "toxindex.gcpMetadataEgress" -}}

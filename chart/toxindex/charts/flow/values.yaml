@@ -12,6 +12,7 @@ postgres:
       memory: 128Mi
   storage:
     size: 10Gi
+    class:
 
 engine:
   enabled: true
@@ -29,6 +30,7 @@ engine:
   vertex:
     project:
     region: global
+    credentialsSecret:
   resources:
     requests:
       cpu: 50m

@@ -1,0 +1,71 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "enabled": {},
+    "global": {
+      "type": "object"
+    },
+    "namespaceProvisioner": {
+      "additionalProperties": false,
+      "properties": {
+        "resources": {
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "namespaces": {},
+    "networkPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {}
+      },
+      "type": "object"
+    },
+    "postgres": {
+      "additionalProperties": false,
+      "properties": {
+        "database": {},
+        "enabled": {},
+        "host": {},
+        "passwordSecret": {},
+        "resources": {
+          "type": "object"
+        },
+        "storage": {
+          "additionalProperties": false,
+          "properties": {
+            "class": {},
+            "size": {}
+          },
+          "type": "object"
+        },
+        "user": {},
+        "visibilityDatabase": {}
+      },
+      "type": "object"
+    },
+    "server": {
+      "additionalProperties": false,
+      "properties": {
+        "hostPort": {},
+        "metricsPort": {},
+        "resources": {
+          "type": "object"
+        },
+        "schema": {
+          "additionalProperties": false,
+          "properties": {
+            "resources": {
+              "type": "object"
+            }
+          },
+          "type": "object"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "type": "object"
+}

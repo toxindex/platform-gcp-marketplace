@@ -1,0 +1,179 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "flow": {
+      "type": "object"
+    },
+    "gateway": {
+      "type": "object"
+    },
+    "git": {
+      "type": "object"
+    },
+    "global": {
+      "additionalProperties": false,
+      "properties": {
+        "auth": {},
+        "datasets": {
+          "type": "object"
+        },
+        "domain": {},
+        "gpu": {
+          "additionalProperties": false,
+          "properties": {
+            "nodeSelector": {
+              "type": "object"
+            },
+            "runtimeClassName": {},
+            "tolerations": {}
+          },
+          "type": "object"
+        },
+        "groupAdminRoles": {},
+        "images": {
+          "type": "object"
+        },
+        "license": {
+          "additionalProperties": false,
+          "properties": {
+            "brokerUrl": {},
+            "datasetSecretPrefix": {},
+            "entitlementsSecret": {},
+            "grantsPublicKey": {},
+            "grantsSecret": {},
+            "installSecret": {},
+            "key": {},
+            "publicKey": {},
+            "registrySecret": {},
+            "secret": {}
+          },
+          "type": "object"
+        },
+        "namespace": {},
+        "observability": {
+          "additionalProperties": false,
+          "properties": {
+            "endpoint": {}
+          },
+          "type": "object"
+        },
+        "operator": {},
+        "providedSecrets": {},
+        "proxyAuthSecret": {},
+        "registry": {},
+        "repoStore": {
+          "additionalProperties": false,
+          "properties": {
+            "bucket": {}
+          },
+          "type": "object"
+        },
+        "storage": {
+          "additionalProperties": false,
+          "properties": {
+            "host": {}
+          },
+          "type": "object"
+        },
+        "sysrev": {
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {}
+          },
+          "type": "object"
+        },
+        "toolsRegistry": {},
+        "trustedWorkloads": {}
+      },
+      "type": "object"
+    },
+    "kiln": {
+      "type": "object"
+    },
+    "observability": {
+      "additionalProperties": false,
+      "properties": {
+        "agentResources": {
+          "type": "object"
+        },
+        "alerting": {
+          "additionalProperties": false,
+          "properties": {
+            "criticalWebhookUrl": {},
+            "webhookUrl": {}
+          },
+          "type": "object"
+        },
+        "backend": {
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {},
+            "extraRuleGroups": {},
+            "resources": {
+              "type": "object"
+            },
+            "retentionPeriod": {},
+            "storage": {
+              "additionalProperties": false,
+              "properties": {
+                "class": {},
+                "size": {}
+              },
+              "type": "object"
+            }
+          },
+          "type": "object"
+        },
+        "clusterName": {},
+        "credentialsSecret": {},
+        "dcgmResources": {
+          "type": "object"
+        },
+        "enabled": {},
+        "excludeNamespaceRegex": {},
+        "exporters": {
+          "type": "object"
+        },
+        "extraScrapeConfigs": {},
+        "licensedPartOfRegex": {},
+        "loaderPartOfRegex": {},
+        "location": {},
+        "pipelines": {
+          "additionalProperties": false,
+          "properties": {
+            "audit": {},
+            "logs": {},
+            "metrics": {},
+            "traces": {}
+          },
+          "type": "object"
+        },
+        "resourceDetectors": {},
+        "resources": {
+          "type": "object"
+        },
+        "serviceAccount": {}
+      },
+      "type": "object"
+    },
+    "qtb": {
+      "type": "object"
+    },
+    "sage": {
+      "type": "object"
+    },
+    "sysrev": {
+      "type": "object"
+    },
+    "temporal": {
+      "type": "object"
+    },
+    "toxjobs": {
+      "type": "object"
+    },
+    "name": {},
+    "namespace": {}
+  },
+  "type": "object"
+}

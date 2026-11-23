@@ -33,9 +33,28 @@ For pricing, contact [Insilica](https://insilica.co).
 | general | `e2-highmem-8` | 1 without a license; autoscale 2–6 with the full tool catalog | Everything |
 | gpu | `g2-standard-12` (1× NVIDIA L4), GPU time-sharing with 4 clients | 1 | `reactiont5`, `pleiome`, `deeppurpose`, `esmfold` — only if your license includes them |
 
-The full tool catalog requests 16 vCPU and 90 GiB of memory. Persistent volumes total
-200 GiB on the cluster's default StorageClass. The Terraform takes both machine types as
-variables.
+The full tool catalog requests 16 vCPU and 90 GiB of memory. Without licensed datasets,
+persistent volumes total 200 GiB on the cluster's default StorageClass. The Terraform takes
+both machine types as variables.
+
+## Warehouse storage
+
+Licensed datasets load into the warehouse volume, `kiln.clickhouse.storage.size`. Its
+default, 20 GiB, holds none of them. Set it at install to 3 times the datasets your
+license grants. Loaded datasets take about 1.5 times their licensed size, and an update
+that rebuilds every table loads a new copy beside the old one. The full catalog is 1.7 TB
+and needs 6 TiB.
+
+The size is fixed when the volume is created, and `helm upgrade` cannot change it. To grow
+it later, on a StorageClass that allows expansion:
+
+```shell
+kubectl patch pvc data-kiln-clickhouse-0 --namespace toxindex \
+  -p '{"spec":{"resources":{"requests":{"storage":"6Ti"}}}}'
+```
+
+While the volume is too small, nothing loads and the `KilnStorageShortfall` alert names how
+much more space it needs. The loader checks again every five minutes.
 
 ## Vertex AI
 
@@ -94,6 +113,7 @@ kubectl apply -f https://raw.githubusercontent.com/GoogleCloudPlatform/marketpla
 helm install toxindex chart/toxindex \
   --namespace toxindex --create-namespace \
   --set global.license.key=LICENSE_KEY \
+  --set kiln.clickhouse.storage.size=6Ti \
   --set sage.agent.serviceAccount.gcpServiceAccount=SA_EMAIL \
   --set flow.engine.serviceAccount.gcpServiceAccount=SA_EMAIL \
   --set flow.worker.serviceAccount.gcpServiceAccount=SA_EMAIL \

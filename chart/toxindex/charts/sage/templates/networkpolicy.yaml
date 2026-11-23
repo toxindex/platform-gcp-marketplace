@@ -154,13 +154,6 @@ spec:
         - protocol: TCP
           port: 8080
     {{- end }}
-    {{- with .Values.controlPlane.adminFrom }}
-    - from:
-        {{- toYaml . | nindent 8 }}
-      ports:
-        - protocol: TCP
-          port: 8081
-    {{- end }}
   egress:
     - to:
         - namespaceSelector:
@@ -203,8 +196,6 @@ spec:
       ports:
         - protocol: TCP
           port: 8080
-        - protocol: TCP
-          port: 8081
     - to:
         - podSelector:
             matchLabels:
@@ -227,6 +218,76 @@ spec:
       ports:
         - protocol: TCP
           port: 8080
+    {{- end }}
+    - to:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/part-of: observability
+      ports:
+        - protocol: TCP
+          port: 4317
+    {{- if or .Values.fileStore.bucket .Values.controlPlane.issueReportsUrl }}
+    - ports:
+        - protocol: TCP
+          port: 443
+    {{- include "toxindex.gcpMetadataEgress" . | nindent 4 }}
+    {{- end }}
+{{- end }}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: sage-allow-admin-ingress
+  namespace: {{ .Values.global.namespace | default .Release.Namespace }}
+  labels:
+    {{- include "sage.labels" (dict "name" "sage-admin" "component" "network-policy" "release" $.Release.Name) | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      {{- include "sage.selectorLabels" (dict "name" "sage-admin") | nindent 6 }}
+  policyTypes:
+    - Ingress
+    - Egress
+  {{- with .Values.admin.from }}
+  ingress:
+    - from:
+        {{- toYaml . | nindent 8 }}
+      ports:
+        - protocol: TCP
+          port: 8081
+  {{- else }}
+  ingress: []
+  {{- end }}
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+    - to:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/part-of: sage
+      ports:
+        - protocol: TCP
+          port: 5432
+    - to:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/part-of: flow
+      ports:
+        - protocol: TCP
+          port: 8081
+    {{- if .Values.global.sysrev.enabled }}
+    - to:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/part-of: sysrev
+      ports:
         - protocol: TCP
           port: 8081
     {{- end }}
@@ -237,11 +298,9 @@ spec:
       ports:
         - protocol: TCP
           port: 4317
-    {{- if or .Values.fileStore.bucket .Values.controlPlane.issueReportsUrl .Values.global.trustedWorkloads }}
+    {{- if .Values.global.trustedWorkloads }}
     - ports:
         - protocol: TCP
           port: 443
-    {{- include "toxindex.gcpMetadataEgress" . | nindent 4 }}
     {{- end }}
-{{- end }}
 {{- end }}

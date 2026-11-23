@@ -92,7 +92,7 @@ spec:
             - name: PROXY_AUTH_SECRET
               valueFrom:
                 secretKeyRef:
-                  name: {{ include "toxindex.proxyAuthSecretName" $ }}
+                  name: {{ $.Values.global.proxyAuthSecret }}
                   key: proxy-auth
             {{- include "toxindex.blobStoreEnv" $.Values.engine.artifactStore | nindent 12 }}
             - name: VERTEX_PROJECT

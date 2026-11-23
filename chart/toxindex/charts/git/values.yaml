@@ -12,12 +12,14 @@ postgres:
       memory: 128Mi
   storage:
     size: 10Gi
+    class:
 
 engine:
   enabled: true
   repoStore:
     storage:
       size: 20Gi
+      class:
   serviceAccount:
     gcpServiceAccount:
   resources:

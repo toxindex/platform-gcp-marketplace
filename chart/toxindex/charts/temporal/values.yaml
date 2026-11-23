@@ -16,6 +16,7 @@ postgres:
       memory: 512Mi
   storage:
     size: 10Gi
+    class:
 
 server:
   hostPort: temporal-server:7233

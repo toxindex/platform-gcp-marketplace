@@ -49,3 +49,23 @@ rollingUpdate:
   maxSurge: 1
 {{- end -}}
 {{- end -}}
+
+{{- define "sage.waitForPostgres" -}}
+- name: wait-for-postgres
+  image: {{ include "toxindex.image" (dict "root" .root "name" "postgres") | quote }}
+  securityContext:
+    {{- include "toxindex.containerSecurityContext" (dict) | nindent 4 }}
+  command:
+    - sh
+    - -c
+    - |
+      elapsed=0
+      until pg_isready -h {{ .root.Values.postgres.host }} -p 5432 -U sage; do
+        elapsed=$((elapsed + 2))
+        if [ "$elapsed" -ge 120 ]; then
+          echo "timed out waiting for postgres" >&2
+          exit 1
+        fi
+        sleep 2
+      done
+{{- end -}}

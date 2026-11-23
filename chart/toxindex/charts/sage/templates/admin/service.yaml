@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: sage-admin
+  namespace: {{ .Values.global.namespace | default .Release.Namespace }}
+  labels:
+    {{- include "sage.labels" (dict "name" "sage-admin" "component" "admin" "release" $.Release.Name) | nindent 4 }}
+spec:
+  selector:
+    {{- include "sage.selectorLabels" (dict "name" "sage-admin") | nindent 4 }}
+  ports:
+    - name: admin
+      port: 8081
+      targetPort: admin

@@ -74,6 +74,15 @@ data:
             annotations:
               summary: Data loader Job failed
               description: A dataset loader Job failed. Check the reader credential and the pinned dataset version.
+          - alert: KilnStorageShortfall
+            expr: max(kiln_loader_storage_shortfall_bytes) > 0
+            for: 10m
+            labels:
+              severity: critical
+              category: data
+            annotations:
+              summary: The warehouse volume is too small for the licensed datasets
+              description: The warehouse volume needs {{ "{{" }} $value | humanize1024 {{ "}}" }}B more space, so licensed datasets stop loading and the warehouse keeps what it already holds. Grow the PersistentVolumeClaim data-kiln-clickhouse-0 by at least that much; helm upgrade cannot change its size. Loading starts within five minutes of the space being there.
           - alert: JobFailed
             expr: (kube_job_failed{condition="true", namespace!~"{{ .Values.observability.excludeNamespaceRegex }}"} == 1) unless on (namespace, job_name) kube_job_labels{label_app_kubernetes_io_part_of=~"{{ .Values.observability.loaderPartOfRegex }}"}
             for: 5m
