@@ -17,26 +17,26 @@ global:
     installSecret:
   images:
     license-agent:
-      tag: "0.8.4"
+      tag: "0.8.5"
       digest: sha256:ab8b0d0c9ab2c4ca534fbaa7786a04d60117c78c150ffaa4423e21711618afb5
     toxjobs-manager:
-      tag: "0.8.4"
+      tag: "0.8.5"
       digest: sha256:7575462026a7970d8c264b77a1d2dddf32ed225ed66ad9c4b23303e0a93147a2
     kiln-resolver:
-      tag: "0.8.4"
+      tag: "0.8.5"
       digest: sha256:1055c74a7c96cd763392587c6a3e17b83ffd886021bf4d89192f5ffa22ca2213
     kiln-query:
-      tag: "0.8.4"
+      tag: "0.8.5"
       digest: sha256:0706bbb658116c773451744d89be171b82b006b785523ec044eaa7f52e7be4ba
     kiln-loader:
-      tag: "0.8.4"
+      tag: "0.8.5"
       digest: sha256:89c75375a4d62634664d2e19d951f978e953c7fa407762f78cc1d3a68f4b7c7e
     kiln-fts:
-      tag: "0.8.4"
-      digest: sha256:e6d2170f72b9bf758df15aaca6b0bf903bf25b6a0f6396f806cf540933793f9d
+      tag: "0.8.5"
+      digest: sha256:a61d08f865259838e3294130bbc8ffe26e0b04bf2b03bcbee3e2286b1a228f53
     kiln-sparql:
-      tag: "0.8.4"
-      digest: sha256:02b55d1b4fdcf4cecea2339a4ed65ea8be426484119e8761734b693481d40a27
+      tag: "0.8.5"
+      digest: sha256:494665c3bd8392b06abb1f1dc5b007fd6ccfe2a8bcf649766f1a6c9b7e7823ac
     toxjobs-rdkit:
       tag: "1790825497-3b1cb01"
       digest: sha256:9efb7c634a891c7069d1899f21b420ef66cdb814e643507c6560497a309506be
@@ -119,43 +119,43 @@ global:
       tag: "1786067822-9646167"
       digest: sha256:82d094262f7e8e4251c19156689b76208fab83eae0a43d3f618007d7bfd8d60e
     flow-engine:
-      tag: "0.8.4"
-      digest: sha256:0d5a62f18ea8c0b42b9a74e4f45aff5c4fa4f09174ee5056fd7f950d090a0d0e
+      tag: "0.8.5"
+      digest: sha256:0b4d5894f825c5d04d43217a71fdc6453244694ef6b62cbef205b581522f57d4
     flow-worker:
-      tag: "0.8.4"
-      digest: sha256:94f66231dec8cea554cd3b4e1005a1e85847c5f9884161c7553c0e415c5a3115
+      tag: "0.8.5"
+      digest: sha256:23a419e4b18911d4fc7a58b208203d6f6abf37bb974fbcf3f327e8b53e46f1f4
     sage-agent:
-      tag: "0.8.4"
-      digest: sha256:f9ebcc7a79705782b8ad815fd4afad3130fe50baca457b47b720dad094347f8f
+      tag: "0.8.5"
+      digest: sha256:0d596bd56b1aa09fac3a6a89bba61438efef5408683d710d16059d034e02a93c
     sage-control-plane:
-      tag: "0.8.4"
-      digest: sha256:4f626ac818dfe620ea4e3bef8897b981d9cc0c49c0334e355fdc64dd53cfe21d
+      tag: "0.8.5"
+      digest: sha256:8253018aab3412fc531db41d3247e98065b39ba2d860073428223c958149827c
     sage-db:
-      tag: "0.8.4"
-      digest: sha256:09d2f6e6c55ee6fae71ade1c08bfb029ffcd165150ac38c1bd4c5121d080c19b
+      tag: "0.8.5"
+      digest: sha256:842185bcf351593ae4caa2015b71cdfa13a1b1816459209ad2bfe6bdb18c7cd6
     git-engine:
-      tag: "0.8.4"
-      digest: sha256:e849679ebfa22d542e6b24e2dfa4538795440ada98c637b2ccb8d3bc44ec7ba7
+      tag: "0.8.5"
+      digest: sha256:2f6745cd827d97b361c26de71629f9c78d3129cf0ca15ed2416ac867a8ab7209
     git-db:
-      tag: "0.8.4"
+      tag: "0.8.5"
       digest: sha256:321361d3460779f452631d4b812f36e7f67dd97bf460c01aa8a3b90e147dd278
     flow-db:
-      tag: "0.8.4"
-      digest: sha256:30b957be590a6dfe4c71f3e90e348c90ecbff9d892146dc6ba32065cb80524ab
+      tag: "0.8.5"
+      digest: sha256:2de82f3168debbabb9916f634523066d15c88724183696d60c11f3c8b057f6bd
     sysrev-api:
-      tag: "0.8.4"
-      digest: sha256:812b3b0ad2286677e51378277d838d213d74d6d36b6dded6d007204c84097ea4
+      tag: "0.8.5"
+      digest: sha256:b078623eae8dae9cf0f3240cdb1bfd532e6ed8c15f2704e462d256c25ae5b77f
     sysrev-db:
-      tag: "0.8.4"
-      digest: sha256:ed78d7558bafbe72471fc50df79eb3cce7eb13b2d6dc0f3f87f1b5a892a6a7f1
+      tag: "0.8.5"
+      digest: sha256:30ad3948ab7cf6b8b2c8e934975e583b19a9141bb4818dbfa466b3ef8d9fd43a
     temporal-server:
-      tag: "0.8.4"
+      tag: "0.8.5"
       digest: sha256:aa38a85b85c24bd98a14db4f659e946d5528d1f1a2e21cff6932496777752e7f
     temporal-admin-tools:
-      tag: "0.8.4"
+      tag: "0.8.5"
       digest: sha256:efb4362bd30ee940b3c46e9f6c44139d160ecb26456f406adae66cd738f0bdf1
     clickhouse:
-      tag: "0.8.4"
+      tag: "0.8.5"
       digest: sha256:e43cced25387f96117ab3d3be5d1c3e3e9f07d70ea5f90ba0d9df3a70ecd6cff
     toxjobs-ablang2:
       tag: 1790698150-ddae507
@@ -230,15 +230,15 @@ global:
       tag: 1790183307-df8dc527
       digest: sha256:8d0375584cbfaa117942ea6f303e612500139e3f01cdc40b3bce970f876ebb5a
     postgres:
-      tag: 0.8.4
+      tag: 0.8.5
       digest: sha256:241d0c86416e1395543136d2994d1b88baf41b276241c8a1d354844496bfe29e
     sage-admin:
-      tag: 0.8.4
-      digest: sha256:7209250ef7f706e2253d268dc4c53ccd0cb750b316fdb3e1539c5eb8bc6fd7e5
+      tag: 0.8.5
+      digest: sha256:0aee47c551357a102acf0a65c75747443689c5258787ae3a35e05fb5169cb14c
   datasets:
     kiln:
       bucket: tidx-shared-kiln-dist-gcs
-      version: "2026-11-23"
+      version: "2026-11-24"
   observability:
     endpoint: http://otel-collector:4317
   auth: single-user
