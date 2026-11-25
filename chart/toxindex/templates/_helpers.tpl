@@ -228,6 +228,68 @@ capabilities:
     - ALL
 {{- end -}}
 
+{{- define "toxindex.quantityToBytes" -}}
+{{- $q := . | toString | trim -}}
+{{- if hasSuffix "Gi" $q -}}{{- mulf (trimSuffix "Gi" $q) 1073741824 | int64 -}}
+{{- else if hasSuffix "Mi" $q -}}{{- mulf (trimSuffix "Mi" $q) 1048576 | int64 -}}
+{{- else if hasSuffix "Ki" $q -}}{{- mulf (trimSuffix "Ki" $q) 1024 | int64 -}}
+{{- else if hasSuffix "G" $q -}}{{- mulf (trimSuffix "G" $q) 1000000000 | int64 -}}
+{{- else if hasSuffix "M" $q -}}{{- mulf (trimSuffix "M" $q) 1000000 | int64 -}}
+{{- else if hasSuffix "K" $q -}}{{- mulf (trimSuffix "K" $q) 1000 | int64 -}}
+{{- else if regexMatch "^[0-9]+$" $q -}}{{- $q | int64 -}}
+{{- else -}}{{- fail (printf "memory quantity %q not understood; use Ki/Mi/Gi or plain bytes" $q) -}}
+{{- end -}}
+{{- end -}}
+
+{{- define "toxindex.postgresMemory" -}}
+{{- $mem := div (include "toxindex.quantityToBytes" .memory | int64) 1048576 -}}
+{{- $connections := .connections | int -}}
+{{- if lt $connections 1 -}}
+{{- fail (printf "%s.connections is %d; Postgres needs at least one connection to serve queries" .values $connections) -}}
+{{- end -}}
+{{- $superuserReserved := 3 -}}
+{{- $parallelWorkers := 2 -}}
+{{- $autovacuumWorkers := 3 -}}
+{{- $hashMemMultiplier := 2 -}}
+{{- $nodesPerQuery := 3 -}}
+{{- $backendOverhead := 8 -}}
+{{- $sharedBuffers := div $mem 4 -}}
+{{- $headroom := div $mem 8 -}}
+{{- $maintenance := max 16 (div $mem 32) -}}
+{{- $maxConnections := add $connections $superuserReserved -}}
+{{- $backends := add $maxConnections $parallelWorkers $autovacuumWorkers -}}
+{{- $queryBackends := add $connections $parallelWorkers -}}
+{{- $fixed := add $sharedBuffers $headroom (mul (add $autovacuumWorkers 1) $maintenance) (mul $backends $backendOverhead) -}}
+{{- $workArea := sub $mem $fixed -}}
+{{- $workMem := div $workArea (mul $queryBackends $hashMemMultiplier $nodesPerQuery) -}}
+{{- if lt $workMem 4 -}}
+{{- fail (printf "%s.memory of %s cannot serve %d connections: each query would get %dMB of working memory, less than the 4MB Postgres defaults to. Raise %s.memory or lower %s.connections" .values (toString .memory) $connections $workMem .values .values) -}}
+{{- end -}}
+memory: {{ .memory | toString | quote }}
+shm: {{ printf "%dMi" $workArea | quote }}
+args:
+  - -c
+  - shared_buffers={{ $sharedBuffers }}MB
+  - -c
+  - work_mem={{ $workMem }}MB
+  - -c
+  - hash_mem_multiplier={{ $hashMemMultiplier }}
+  - -c
+  - maintenance_work_mem={{ $maintenance }}MB
+  - -c
+  - autovacuum_max_workers={{ $autovacuumWorkers }}
+  - -c
+  - max_connections={{ $maxConnections }}
+  - -c
+  - superuser_reserved_connections={{ $superuserReserved }}
+  - -c
+  - max_parallel_workers={{ $parallelWorkers }}
+  - -c
+  - max_parallel_workers_per_gather={{ $parallelWorkers }}
+  - -c
+  - max_parallel_maintenance_workers={{ $parallelWorkers }}
+{{- end -}}
+
 {{- define "toxindex.gpuScheduling" -}}
 {{- $gpu := .Values.global.gpu | default dict -}}
 {{- with $gpu.runtimeClassName }}

@@ -17,224 +17,221 @@ global:
     installSecret:
   images:
     license-agent:
-      tag: "0.8.5"
+      tag: "0.8.6"
       digest: sha256:ab8b0d0c9ab2c4ca534fbaa7786a04d60117c78c150ffaa4423e21711618afb5
     toxjobs-manager:
-      tag: "0.8.5"
+      tag: "0.8.6"
       digest: sha256:7575462026a7970d8c264b77a1d2dddf32ed225ed66ad9c4b23303e0a93147a2
     kiln-resolver:
-      tag: "0.8.5"
+      tag: "0.8.6"
       digest: sha256:1055c74a7c96cd763392587c6a3e17b83ffd886021bf4d89192f5ffa22ca2213
     kiln-query:
-      tag: "0.8.5"
+      tag: "0.8.6"
       digest: sha256:0706bbb658116c773451744d89be171b82b006b785523ec044eaa7f52e7be4ba
     kiln-loader:
-      tag: "0.8.5"
+      tag: "0.8.6"
       digest: sha256:89c75375a4d62634664d2e19d951f978e953c7fa407762f78cc1d3a68f4b7c7e
     kiln-fts:
-      tag: "0.8.5"
-      digest: sha256:a61d08f865259838e3294130bbc8ffe26e0b04bf2b03bcbee3e2286b1a228f53
-    kiln-sparql:
-      tag: "0.8.5"
-      digest: sha256:494665c3bd8392b06abb1f1dc5b007fd6ccfe2a8bcf649766f1a6c9b7e7823ac
+      tag: "0.8.6"
+      digest: sha256:a722f1071b3765eb6e055753e91c8b0f10de9c885ab8777db11aa772f82a0f12
     toxjobs-rdkit:
-      tag: "1790825497-3b1cb01"
-      digest: sha256:9efb7c634a891c7069d1899f21b420ef66cdb814e643507c6560497a309506be
+      tag: "1795552578-3340069"
+      digest: sha256:80377c565b165ea3e72a9cbe3a6cb28064122bcfa23bbddbfcd590c3c241d3c5
     toxjobs-opera:
-      tag: "1786066955-9646167"
-      digest: sha256:4159badbe909b90915c2093bb44c1faefe5cce2bd213b1a5f87abc27828b4127
+      tag: "1795552773-3340069"
+      digest: sha256:a3887830d83c44a1d160abc41e2c6f5519da5418eb39de01396f768b7be85ad6
     toxjobs-httk:
-      tag: "1790698150-ddae507"
-      digest: sha256:f329817d450ceab12785984f3e5d90342af66f1d966f537a30ac19a4beb762c6
+      tag: "1795552821-3340069"
+      digest: sha256:00d2e172f3c9c3c7783e7f2ca41aac96fdf100b7942c3aa7a238f81b0154473b
     toxjobs-reactiont5:
-      tag: "1794786253-a3d2b44"
-      digest: sha256:73b2070b3990f00908f2079b456df3cd55618b7bb873caa5d9675595306b9a06
+      tag: "1795552833-3340069"
+      digest: sha256:87a552418cc4193d4ec89316cf8da3d4cb70dda677e6822a24da7f0fbdb3ef37
     toxjobs-pleiome:
-      tag: "1786067013-9646167"
-      digest: sha256:0498596bf817d43b4111684a9a784139680ff05eddb63ad868d20607500d5276
+      tag: "1795552862-3340069"
+      digest: sha256:d167079b45713d19bdc6d51aa9332bb5f612899b1f86fec2e6e11b1a7641d8c6
     toxjobs-mordred:
-      tag: "1786066773-9646167"
-      digest: sha256:f4d4ff1d108e89b5a34543dbefb6b6a3876dd6681f3bec1379e739e6c9bb3f82
+      tag: "1795552768-3340069"
+      digest: sha256:472557d7d19b6311df0ba46207ef766542e17cabae7d34be366710846479a280
     toxjobs-padel:
-      tag: "1792113025-715b46d"
-      digest: sha256:eb2d10d784972cec622b8b5e4e31e59949ebb1e59821c6a4b58fae8606d40e56
+      tag: "1795552788-3340069"
+      digest: sha256:9751ffbd62a2c36b0fb40e550ae3ef7afe2461f2731e5a042e1a1a3db5e81140
     toxjobs-ctoxpred:
-      tag: "1794786256-a3d2b44"
-      digest: sha256:1e6e0733387e145705eaf6fd78db5bb7b38c7ddff0da7928ba6a8df3da0f09c7
+      tag: "1795552578-3340069"
+      digest: sha256:1380b7c66bfde743bf87bd79035b17caa11299a81b13f99ab567279fdb341d4c
     toxjobs-deeppurpose:
-      tag: "1794786269-a3d2b44"
-      digest: sha256:6d695aeba4de364b93f59c45d8d05c98e65b55959c62adb857b1d95afc5f0c15
+      tag: "1795552619-3340069"
+      digest: sha256:c00b53679f8168e1c6efdef0a3ed2e6bbc2f6e6c740b33a468dd3d746b41fc82
     toxjobs-indigo:
-      tag: "1786066765-9646167"
-      digest: sha256:1845a367cbe2f1a301520b1cab74d364e9cc448140512bd86765e8fa3123e32f
+      tag: "1795552816-3340069"
+      digest: sha256:e8834005e35b1cd099c7b74de5a53d6890cb8be83ff849edf1656083b3ba202e
     toxjobs-e3fp:
-      tag: "1790650094-d889e00"
-      digest: sha256:90d1131576d7c125fed77c5d9445255f85877c38a8aa984505ba8073a6f55c50
+      tag: "1795552825-3340069"
+      digest: sha256:1d9bf63fe9d3d198802e71829c68e51d4e785e3db7ee6176039e11f0a46048b1
     toxjobs-rdchiral:
-      tag: "1790650042-d889e00"
-      digest: sha256:ef691d7cad64c820ed938281c350c0e5cbf522d1d8e5834f041c7f33d8a1de56
+      tag: "1795552578-3340069"
+      digest: sha256:9d5a9449990c270f11eb1bf75ba5bc51293dac3247bc6b169efb6fcd6606090c
     toxjobs-admet-ai:
-      tag: "1794786354-a3d2b44"
-      digest: sha256:4fa1079aa53d25c6cd8c173dbc6803239d24d1c4a96589420dd0b82c7f615950
+      tag: "1795552880-3340069"
+      digest: sha256:ec9d88950a6b9f86270cf69afa224c2ff6ae354926164da76d0f683767a7d0b1
     toxjobs-biotransformer:
-      tag: "1790698150-ddae507"
-      digest: sha256:7e93289a66c2d7b46d4b55bc8c41d58270fee6c3474721263ec70571849743ee
+      tag: "1795552954-3340069"
+      digest: sha256:3b212cd9fcebf4de9f781a3cbe4829b503b49662c5a58c6d4e38f5f05a66a86b
     toxjobs-metabognn:
-      tag: "1794786270-a3d2b44"
-      digest: sha256:a99a9c6a7d369627fb7dcd9c3d744789a15426f7dc5ec5067c2dbee938b13b7f
+      tag: "1795552960-3340069"
+      digest: sha256:bbfdce38a79978d8e3dde397e6fefbc8f8863bbe0d4ce676b9fa5c6d96ac9877
     toxjobs-metapredictor:
-      tag: "1794786333-a3d2b44"
-      digest: sha256:9669aed7a97cb97694310eadace4d4c1735ed75120b21bb47c3ddb0a81aa4804
+      tag: "1795552982-3340069"
+      digest: sha256:d5777a30c6ade04cf0db2df873924aa63f9f4705db18836f882c2e02d44d9686
     toxjobs-vega:
-      tag: "1786067152-9646167"
-      digest: sha256:d49c4624c4cc1fd04459641ff919f1c50b55cadcf4097686ea5c75bfab70a97a
+      tag: "1795553017-3340069"
+      digest: sha256:20a0865525e9ae6e6ec2c205fcf6c49a05a67f0a27f235cc2fbfae678e49d951
     toxjobs-etoxpred:
-      tag: "1794786345-a3d2b44"
-      digest: sha256:f7034a04937f0afdecfac2fd66adc0d4360ef6214f8f5e9ddc2d1d6331ac8be4
+      tag: "1795553262-3340069"
+      digest: sha256:60f1e1a8cd102980bf8394fdfdb7e5aab3f2d9acda1fb6b3c443fce16ff376e4
     toxjobs-exposome:
-      tag: "1786067347-9646167"
-      digest: sha256:3f2587e2ac6a92bf3d5a835a1f257e0d36055cc336d45a768a843d0b417a4720
+      tag: "1795553321-3340069"
+      digest: sha256:23b6d8837720d751f87f89088614f00384ed2fc2cb35de3f2f4b1f304ab4d71b
     toxjobs-hobpre:
-      tag: "1794786320-a3d2b44"
-      digest: sha256:77f04619c60110a422a505c9e86059292987af95fbc43e869026d8b4e29dfac7
+      tag: "1795553360-3340069"
+      digest: sha256:e6be2c9b1b92d98aa352050cbb0999dd2c44dc65e0954eb52965cee47077f3c2
     toxjobs-pksmart:
-      tag: "1794786270-a3d2b44"
-      digest: sha256:dd8ca5519b35d7edbcc5b3ccde683eb4c1fc9da5141c0276acdc1ae05dad293e
+      tag: "1795553438-3340069"
+      digest: sha256:e1677bd6439c18a6c620525fd945139b0f3f09238b181dd52d57e6185d54b7ef
     toxjobs-pmi:
-      tag: "1794786262-a3d2b44"
-      digest: sha256:bd32b26274a117621521be85a3bfb45c699bc80bd386b23d1f9647b3f983ee69
+      tag: "1795553463-3340069"
+      digest: sha256:11ba7305940bf61a6391008e9132b7e48916ff1e78b8e6a1552bdd8163498eca
     toxjobs-soltrannet:
-      tag: "1790649951-d889e00"
-      digest: sha256:79af927f5efc6d16f0ab13f4240ad5eb6aea7321f6336481507cede399cd5ea9
+      tag: "1795553468-3340069"
+      digest: sha256:e7f12faa263425ebd828bd39f764282ad8d5e929c4442202cddf9eef966fa3b7
     toxjobs-stoptox:
-      tag: "1794786548-a3d2b44"
-      digest: sha256:5584de43a7f5931168c8d4ddc875a74411aa148417a6b630b54a828d6af60ffc
+      tag: "1795553491-3340069"
+      digest: sha256:16a92fa2442ca9f23dedb0fe2c4d6d19b4c2ef684e0ef57ea10375d8d2cad3de
     toxjobs-sygma:
-      tag: "1786067595-9646167"
-      digest: sha256:27cebf4b5d757072ae577af00ef563b76b0871cd8cc7c2e5228621d6aa497a1c
+      tag: "1795553494-3340069"
+      digest: sha256:3b4382322070a27283129d5a0208d5f7105ca050950c9bf8599b110ba76fcb86
     toxjobs-thermo:
-      tag: "1786067618-9646167"
-      digest: sha256:0a447939626a582e67f5a04aa8b45938095c257046e069e35145ed594bfa5c7d
+      tag: "1795553552-3340069"
+      digest: sha256:0b3cd14badbea8d219391afbe51153145971acfb948490fe0a944fba4e58c8d9
     toxjobs-tox21:
-      tag: "1786067822-9646167"
-      digest: sha256:82d094262f7e8e4251c19156689b76208fab83eae0a43d3f618007d7bfd8d60e
+      tag: "1795555895-b251490"
+      digest: sha256:96ecf385a35b234538cbab32d3e9ff6e4ef4f347be4ae8930d5077b48529738b
     flow-engine:
-      tag: "0.8.5"
-      digest: sha256:0b4d5894f825c5d04d43217a71fdc6453244694ef6b62cbef205b581522f57d4
+      tag: "0.8.6"
+      digest: sha256:2bb9141295cecde4bc91df7ec5cd648291bdce33e4b31f2228c81c93f3b0500c
     flow-worker:
-      tag: "0.8.5"
-      digest: sha256:23a419e4b18911d4fc7a58b208203d6f6abf37bb974fbcf3f327e8b53e46f1f4
+      tag: "0.8.6"
+      digest: sha256:b21385a00141382c5b88553348f37e3c11fdf6488f6a18c17104d8055ee4f7ba
     sage-agent:
-      tag: "0.8.5"
-      digest: sha256:0d596bd56b1aa09fac3a6a89bba61438efef5408683d710d16059d034e02a93c
+      tag: "0.8.6"
+      digest: sha256:dafaabf927ec26f1249ed5c4ff11c09adef955c76ec4903c33fecbfe0ac9706c
     sage-control-plane:
-      tag: "0.8.5"
-      digest: sha256:8253018aab3412fc531db41d3247e98065b39ba2d860073428223c958149827c
+      tag: "0.8.6"
+      digest: sha256:9a4de00b6ef353f2278d097ed06f59b2410119f4608e3571945f1604385b017e
     sage-db:
-      tag: "0.8.5"
+      tag: "0.8.6"
       digest: sha256:842185bcf351593ae4caa2015b71cdfa13a1b1816459209ad2bfe6bdb18c7cd6
     git-engine:
-      tag: "0.8.5"
+      tag: "0.8.6"
       digest: sha256:2f6745cd827d97b361c26de71629f9c78d3129cf0ca15ed2416ac867a8ab7209
     git-db:
-      tag: "0.8.5"
+      tag: "0.8.6"
       digest: sha256:321361d3460779f452631d4b812f36e7f67dd97bf460c01aa8a3b90e147dd278
     flow-db:
-      tag: "0.8.5"
+      tag: "0.8.6"
       digest: sha256:2de82f3168debbabb9916f634523066d15c88724183696d60c11f3c8b057f6bd
     sysrev-api:
-      tag: "0.8.5"
+      tag: "0.8.6"
       digest: sha256:b078623eae8dae9cf0f3240cdb1bfd532e6ed8c15f2704e462d256c25ae5b77f
     sysrev-db:
-      tag: "0.8.5"
+      tag: "0.8.6"
       digest: sha256:30ad3948ab7cf6b8b2c8e934975e583b19a9141bb4818dbfa466b3ef8d9fd43a
     temporal-server:
-      tag: "0.8.5"
-      digest: sha256:aa38a85b85c24bd98a14db4f659e946d5528d1f1a2e21cff6932496777752e7f
+      tag: "0.8.6"
+      digest: sha256:dbe9b7b4327e94dd10467bed7e8b4c41b1f002312c7e33a813bcb9b7b922b4fc
     temporal-admin-tools:
-      tag: "0.8.5"
-      digest: sha256:efb4362bd30ee940b3c46e9f6c44139d160ecb26456f406adae66cd738f0bdf1
+      tag: "0.8.6"
+      digest: sha256:2e54153982ffad843a6d4299a5b8860c467dec4177c9109a4d51b6674f40e4de
     clickhouse:
-      tag: "0.8.5"
+      tag: "0.8.6"
       digest: sha256:e43cced25387f96117ab3d3be5d1c3e3e9f07d70ea5f90ba0d9df3a70ecd6cff
     toxjobs-ablang2:
-      tag: 1790698150-ddae507
-      digest: sha256:7c158e4ea74d5dbd3f1fcc9b6915ce0e10e70f67804d317da5acdd24939da99b
+      tag: 1795553704-3340069
+      digest: sha256:b36522c4ca99b2e1d989524ceab14a567244a85678b60f3d55f07a8f27a28614
     toxjobs-admetica:
-      tag: 1786411088-98f4ef0
-      digest: sha256:38f1584b369f8ee00697baf6632c77e6e1d92fcd5b3f086a37553658bd381314
+      tag: 1795553589-3340069
+      digest: sha256:71456754a2167546a2980aed96d9f9733c64faf6ab7ce033a80fa2756b1d92e3
     toxjobs-aizynthfinder:
-      tag: 1786411250-98f4ef0
-      digest: sha256:13e72c2c136f27cd38f55e2269915aa6a0786e1859546ebef240331c76e945af
+      tag: 1795557352-fd6025e
+      digest: sha256:b73112914432d77796495f094c2d463f6e4b3afe8ed4b2ca2e694f492883ca45
     toxjobs-amplify:
-      tag: 1794786555-a3d2b44
-      digest: sha256:aa1197bb2cb67eabe7710b727e17d5337c3440808ee9a9c9b70bc497a03b23fd
+      tag: 1795553692-3340069
+      digest: sha256:562d50cab354967c85bb692987d44657c78365dd651a4a24cabab9ec307495c8
     toxjobs-conplex:
-      tag: 1794786737-a3d2b44
-      digest: sha256:7a6f0b74556c6ad0ce002382311d14648de2fafc1ccc92f436e4a743e16e9662
+      tag: 1795553800-3340069
+      digest: sha256:67a733cb683ddefada550c8e6ee09e8aca52045821a09e8b08ff108517741ed9
     toxjobs-dtox:
-      tag: 1794786605-a3d2b44
-      digest: sha256:057cf0a3bc466495c2426f06cc04b6f275f82612a0d723e6a7dc7f2456e9bf67
+      tag: 1795553732-3340069
+      digest: sha256:548abe7b29bf496a1554b1f9d5c18a23d9e8bab16a84e219b25439923300a63d
     toxjobs-glmcyp:
-      tag: 1786411342-98f4ef0
-      digest: sha256:525f3432ba493e0c274c8488e24dd46d5511b473bc661d9014ecb260498f8133
+      tag: 1795553861-3340069
+      digest: sha256:4807a8053cd2c91823ff68cbca605d45e5da2acc251e99b378a0f58c6d34ecbd
     toxjobs-gt4sd:
-      tag: 1794786745-a3d2b44
-      digest: sha256:d03c0e68430d39446b08faa3bed5fbac4ad2436b6d1c2e1ec2210da98d35da53
+      tag: 1795553933-3340069
+      digest: sha256:6b57e07eae9f7eb4ecfdfa5fa20edb47fa9ba1b4e3f23d035f2e09c8c0163f76
     toxjobs-gtranscyps:
-      tag: 1794786670-a3d2b44
-      digest: sha256:f65fce784fe0ca2c1d163c2a144ce080cb715bbc04afc0b459ec6de03e1a3aab
+      tag: 1795553731-3340069
+      digest: sha256:eba08d402ca900223c979433e99e4b1f1f39bb73fae9e3f263fc4a252a8b922a
     toxjobs-mhcflurry:
-      tag: 1786411087-98f4ef0
-      digest: sha256:fcaf5ce93bef8261c421dc92c6bc1b1dcd0fc54feff5461095fc2a15a2f80f5d
+      tag: 1795553672-3340069
+      digest: sha256:7400d2be3525846ef1d5272c5d65e2a21ea4b63c1e0ab5b70168a016a08d27cc
     toxjobs-openadmet:
-      tag: 1790825481-3b1cb01
-      digest: sha256:70e6389c37f1c249e752a657e02e16c775731055d95e60c77e6227c5493cbae2
+      tag: 1795553760-3340069
+      digest: sha256:34f58c2bd45989b0d8efaf206bdecfe22e7089bc76d92d62a3b067be7ff84df7
     toxjobs-toxtree:
-      tag: 1786411082-98f4ef0
-      digest: sha256:13bc62ae0d303d2fc93e9d68c41d5dce551d929a7b1b303d9d90e5798aafa75b
+      tag: 1795553630-3340069
+      digest: sha256:fa9dab84bbfcfe542b4db3871ee38521dfe6fa4d02f2f1b0c823ab10cf0d90ff
     toxjobs-esmfold:
-      tag: 1794786762-a3d2b44
-      digest: sha256:11a4337cc815e44a0b7bdb89c0c78be69e2f9fe72e1fdc1c1328aa76dfbb031f
+      tag: 1795554076-3340069
+      digest: sha256:08a94152c9e13f7cc80aadbc0e588af86ad99e4222eec5aa755f5352cbcf8b27
     toxjobs-amesformer:
-      tag: 1787773164-66b4bc91
-      digest: sha256:e25fbc95572fb836737c9caa3c8d4da36a190c05f93516f057626f1f4ae3adde
+      tag: 1795553994-3340069
+      digest: sha256:ec4bb58453a48b2bac31d43d65cf33714467a63e2c50a1eae183d7a8eba82297
     toxjobs-crem:
-      tag: 1787842548-b0c8ecf6
-      digest: sha256:444567c10479fb017bc1db5b88df2a38df02b9ee909a2f5a5b826745264d8b75
+      tag: 1795554255-3340069
+      digest: sha256:67da483088159e8b4f1d5aea605fd3e057465da6c38f4e527988b0310cd69f36
     toxjobs-hgraph2graph:
-      tag: 1787843748-544bf885
-      digest: sha256:0a8a335b6d3db5a69c670826381341e0fc0b33ab96bee06b7c01bbc3f2cee16e
+      tag: 1795554292-3340069
+      digest: sha256:af86c6aadd3bda4688327cf9b84c6cbe854922d58009cf810fcf12f7c44c2bbd
     toxjobs-ncats-adme:
-      tag: 1790698163-ddae507
-      digest: sha256:42017aa89a83f9bdc6ec16fb6e9146598d758b4976a031dfa5ac04d3a49d69bf
+      tag: 1795554024-3340069
+      digest: sha256:7c603f9afcb07e4bb5e782598bd94666257dbd40056fb3117487f195782a57b2
     toxjobs-pqsar:
-      tag: 1794786970-a3d2b44
-      digest: sha256:1b081c0a9f07e6b80aeb5bb8ff9882a81d0c66d03961f2f9893cc67ce6918453
+      tag: 1795554146-3340069
+      digest: sha256:e6527043c42d845a4d7e43fa19ec15fc4604bd6b756f702c54de60ab0ed93017
     toxjobs-trident:
-      tag: 1794786978-a3d2b44
-      digest: sha256:38ea76eb5f49032c3d137626803d48ab35ba02151c59a6f78e841f561321b6ff
+      tag: 1795554158-3340069
+      digest: sha256:557c7454900253cc35edeb20822d3155d4213105896eff1e59da2e801460e856
     toxjobs-gnina:
-      tag: 1787874431-a7f990a3
-      digest: sha256:6268f33e0967bb130e3e19adfba937206ce580565ccf982bf773108e701eda40
+      tag: 1795554121-3340069
+      digest: sha256:22655d24e79b3507948aa181f7d6f2838cf4b947dd6815cfd076faab14cbea21
     toxjobs-plip:
-      tag: 1790825308-3b1cb01
-      digest: sha256:988fc11df9f2b673709871769245b59c041943d8122ecf07c86cba548a98aa03
+      tag: 1795554126-3340069
+      digest: sha256:5bc39a76fe8bfd9737bb60e8d961196313685e015579bcab7fc570cad007f3ed
     toxjobs-txgnn:
-      tag: 1787868538-065dd059
-      digest: sha256:d9018f5931ffc61ca8bac895a13489fa8958c4729625cb8e0c195f7a6dd19853
+      tag: 1795554311-3340069
+      digest: sha256:6f0142a4f022490b4e01bb185b193f38c77a31807753ea9c8a8415cc1697bd1d
     toxjobs-align:
-      tag: 1790183179-df8dc527
-      digest: sha256:8e0ee9f39502310b8c92d42e1e04d01f4d8b3c42c904a2828ce64608e85e3d3d
+      tag: 1795554321-3340069
+      digest: sha256:ffd12e19e089196504748358c7820c96be79822eb3fa421c8875be8497b2d6af
     toxjobs-promb:
-      tag: 1790183307-df8dc527
-      digest: sha256:8d0375584cbfaa117942ea6f303e612500139e3f01cdc40b3bce970f876ebb5a
+      tag: 1795554415-3340069
+      digest: sha256:6521fd1cba45e5263108948b0de828f4da99b6abfe75ff912fde7c3f9d58ee3c
     postgres:
-      tag: 0.8.5
+      tag: 0.8.6
       digest: sha256:241d0c86416e1395543136d2994d1b88baf41b276241c8a1d354844496bfe29e
     sage-admin:
-      tag: 0.8.5
-      digest: sha256:0aee47c551357a102acf0a65c75747443689c5258787ae3a35e05fb5169cb14c
+      tag: 0.8.6
+      digest: sha256:4bf45767ed34a9bff135778c7d0a7031313da90f518f4a31d77dd9d0d06626af
   datasets:
     kiln:
       bucket: tidx-shared-kiln-dist-gcs

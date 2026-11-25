@@ -1,7 +1,7 @@
 {{- if .Values.clickhouse.enabled }}
 {{- $mem := dig "resources" "limits" "memory" "" .Values.clickhouse }}
 {{- $limit := "" }}
-{{- if $mem }}{{- $limit = include "kiln.quantityToBytes" $mem }}{{- end }}
+{{- if $mem }}{{- $limit = include "toxindex.quantityToBytes" $mem }}{{- end }}
 apiVersion: v1
 kind: ConfigMap
 metadata:

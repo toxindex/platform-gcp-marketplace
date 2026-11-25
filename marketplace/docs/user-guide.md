@@ -7,7 +7,7 @@ GKE cluster and keeps all state on persistent volumes in that namespace.
 |---|---|
 | sage | Web UI and AI assistant |
 | flow | Workflow engine |
-| kiln | ClickHouse warehouse, SPARQL, full-text search |
+| kiln | ClickHouse warehouse, full-text search |
 | toxjobs | Prediction tools |
 | sysrev | Document review |
 | git | Repository storage |
@@ -88,6 +88,7 @@ Without Vertex AI, the platform runs and every model call fails.
 |---|---|
 | `marketplace.gcr.io` | Platform images |
 | `registry.toxindex.com` | Licensed tool images |
+| `registry-token.toxindex.com` | Licensed tool image pull tokens |
 | `license.toxindex.com` | License exchange |
 | `storage.googleapis.com` | Licensed datasets |
 | `aiplatform.googleapis.com` | Vertex AI |
