@@ -136,9 +136,13 @@ imagePullSecrets:
 
 {{- define "toxindex.upstream.flowMetering" -}}http://flow-engine:8081{{- end -}}
 
+{{- define "toxindex.upstream.sageAgentControl" -}}http://sage-agent:8081{{- end -}}
+
 {{- define "toxindex.upstream.temporal" -}}temporal-server:7233{{- end -}}
 
 {{- define "toxindex.upstream.gitEngine" -}}http://git-engine{{- end -}}
+
+{{- define "toxindex.upstream.sageAgent" -}}http://sage-agent:8080{{- end -}}
 
 {{- define "toxindex.upstream.toxjobs" -}}http://toxjobs-manager:8080{{- end -}}
 

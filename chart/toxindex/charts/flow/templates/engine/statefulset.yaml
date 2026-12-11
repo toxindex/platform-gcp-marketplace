@@ -68,6 +68,8 @@ spec:
             {{- include "flow.dbEnv" (dict "root" $) | nindent 12 }}
             - name: GIT_ENGINE_URL
               value: {{ include "toxindex.upstream.gitEngine" . | quote }}
+            - name: SAGE_AGENT_URL
+              value: {{ include "toxindex.upstream.sageAgent" . | quote }}
             - name: TEMPORAL_HOST_PORT
               value: {{ include "toxindex.upstream.temporal" . | quote }}
             - name: TEMPORAL_NAMESPACE

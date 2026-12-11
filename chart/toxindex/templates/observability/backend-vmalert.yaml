@@ -165,7 +165,7 @@ data:
               category: platform
             annotations:
               summary: Cluster is advertising no GPUs
-              description: No node offers an allocatable GPU, so every rig that needs one stays Pending rather than failing. The device plugin reports capacity from the driver, so this is the first thing that goes when the driver stack on the node breaks.
+              description: No node offers an allocatable GPU, so every rig that needs one stays Pending rather than failing. When nvidia-smi on the node still lists the GPUs, the driver is fine and kubelet has dropped the device plugin's registration, which happens after the API server stalls; the plugin pod stays Running and never registers again, so delete it and the DaemonSet's replacement restores capacity. A broken driver raises the driver-stack alert as well.
           - alert: GpuMetricsDown
             expr: up{job="dcgm-exporter"} == 0
             for: 10m

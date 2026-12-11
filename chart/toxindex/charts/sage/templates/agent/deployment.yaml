@@ -43,6 +43,10 @@ spec:
           securityContext:
             {{- include "toxindex.containerSecurityContext" (dict) | nindent 12 }}
           env:
+            - name: CONTROL_PORT
+              value: "8081"
+            - name: TRUSTED_WORKLOADS
+              value: {{ .Values.global.trustedWorkloads | toJson | quote }}
             {{- include "toxindex.otelEnv" (dict "root" $ "name" "sage-agent") | nindent 12 }}
             {{- include "toxindex.namespaceEnv" (dict "root" $) | nindent 12 }}
             {{- include "sage.dbEnv" (dict "root" $) | nindent 12 }}
@@ -92,6 +96,8 @@ spec:
           {{- end }}
           ports:
             - containerPort: 8080
+            - name: control
+              containerPort: 8081
           livenessProbe:
             httpGet:
               path: /healthz

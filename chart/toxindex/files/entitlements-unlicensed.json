@@ -8,13 +8,25 @@
           "meter": "sage.conversation",
           "per": "user",
           "window": "day",
-          "cap": 5
+          "cap": null
         },
         {
           "meter": "flow.run",
           "per": "group",
           "window": "day",
-          "cap": 2
+          "cap": null
+        },
+        {
+          "meter": "model.cost",
+          "per": "user",
+          "window": "day",
+          "cap": null
+        },
+        {
+          "meter": "model.cost",
+          "per": "group",
+          "window": "day",
+          "cap": null
         }
       ],
       "rigs": [],

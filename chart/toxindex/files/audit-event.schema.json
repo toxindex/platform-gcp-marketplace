@@ -41,10 +41,12 @@
         "group.plan.set",
         "group.routine_staff_access.end",
         "people.list",
+        "person.remove",
         "usage.read",
         "billing.read",
         "conversation.list",
-        "conversation.read"
+        "conversation.read",
+        "conversation.stop"
       ],
       "type": "string"
     },
@@ -191,7 +193,8 @@
             "secret",
             "install",
             "dossier",
-            "group"
+            "group",
+            "person"
           ],
           "type": "string"
         }

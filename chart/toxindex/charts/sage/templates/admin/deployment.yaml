@@ -47,6 +47,8 @@ spec:
               value: "8081"
             - name: FLOW_METERING_URL
               value: {{ include "toxindex.upstream.flowMetering" . | quote }}
+            - name: SAGE_AGENT_CONTROL_URL
+              value: {{ include "toxindex.upstream.sageAgentControl" . | quote }}
             {{- if .Values.global.sysrev.enabled }}
             - name: SYSREV_API_URL
               value: {{ include "toxindex.upstream.sysrevApi" . | quote }}

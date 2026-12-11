@@ -55,9 +55,23 @@ spec:
         - podSelector:
             matchLabels:
               {{- include "sage.selectorLabels" (dict "name" "sage-control-plane") | nindent 14 }}
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/part-of: flow
+              app.kubernetes.io/component: worker
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: flow-engine
       ports:
         - protocol: TCP
           port: 8080
+    - from:
+        - podSelector:
+            matchLabels:
+              {{- include "sage.selectorLabels" (dict "name" "sage-admin") | nindent 14 }}
+      ports:
+        - protocol: TCP
+          port: 8081
   egress:
     - to:
         - namespaceSelector:
@@ -282,6 +296,15 @@ spec:
       ports:
         - protocol: TCP
           port: 8081
+    {{- if .Values.agent.enabled }}
+    - to:
+        - podSelector:
+            matchLabels:
+              {{- include "sage.selectorLabels" (dict "name" "sage-agent") | nindent 14 }}
+      ports:
+        - protocol: TCP
+          port: 8081
+    {{- end }}
     {{- if .Values.global.sysrev.enabled }}
     - to:
         - podSelector:
